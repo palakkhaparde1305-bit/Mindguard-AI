@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card animate-fade-in-up">
+                <div class="card-header">
+                    <i class="fas fa-clipboard-check"></i> Daily Wellness Check-in
+                </div>
+                <div class="card-body p-4">
+                    {% if success %}
+                        <div class="alert alert-success">
+                            <h5><i class="fas fa-check-circle"></i> Check-in complete!</h5>
+                            <p>Here's your wellness summary:</p>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ burnout.score }}%</div>
+                                    <div class="stat-label">Burnout Score</div>
+                                    <span class="badge bg-{{ burnout.color }}">{{ burnout.level }} Risk</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="stat-card">
+                                    <div class="mood-emoji">
+                                        {% if checkin.mood >= 4 %}😊
+                                        {% elif checkin.mood >= 3 %}🙂
+                                        {% elif checkin.mood >= 2 %}😐
+                                        {% else %}😔{% endif %}
+                                    </div>
+                                    <div class="stat-label">Today's Mood</div>
+                                    <div class="text-muted small">
+                                        {% for i in range(checkin.mood) %}⭐{% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="fas fa-lightbulb text-warning"></i> AI Recommendations</h6>
+                                <div class="card-text">
+                                    {{ recommendations|safe }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <a href="/dashboard" class="btn btn-primary">
+                                <i class="fas fa-chart-line"></i> View Dashboard
+                            </a>
+                            <a href="/chatbot" class="btn btn-outline-primary">
+                                <i class="fas fa-robot"></i> Chat with AI
+                            </a>
+                        </div>
+                    {% else %}
+                        <form action="/checkin" method="post" class="checkin-form needs-validation" novalidate>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">How are you feeling today?</label>
+                                <div class="d-flex justify-content-around">
+                                    {% for i in range(1, 6) %}
+                                        <button type="button" class="btn btn-outline-primary mood-btn" data-value="{{ i }}">
+                                            <div>
+                                                {% if i == 1 %}😔
+                                                {% elif i == 2 %}😕
+                                                {% elif i == 3 %}😐
+                                                {% elif i == 4 %}🙂
+                                                {% else %}😊{% endif %}
+                                                <br><small>{{ i }}</small>
+                                            </div>
+                                        </button>
+                                    {% endfor %}
+                                </div>
+                                <input type="hidden" id="mood" name="mood" value="3" required>
+                                <div class="invalid-feedback">Please select your mood.</div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Sleep Hours</label>
+                                    <input type="number" class="form-control" name="sleep_hours" 
+                                           step="0.5" min="0" max="24" value="7" required>
+                                    <div class="invalid-feedback">Please enter your sleep hours.</div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Work/Study Hours</label>
+                                    <input type="number" class="form-control" name="work_hours" 
+                                           step="0.5" min="0" max="24" value="8" required>
+                                    <div class="invalid-feedback">Please enter your work hours.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Exercise (minutes)</label>
+                                    <input type="number" class="form-control" name="exercise_minutes" 
+                                           min="0" max="240" value="30" required>
+                                    <div class="invalid-feedback">Please enter exercise minutes.</div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Water Intake (glasses)</label>
+                                    <input type="number" class="form-control" name="water_intake" 
+                                           min="0" max="20" value="4" required>
+                                    <div class="invalid-feedback">Please enter water intake.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Screen Time (hours)</label>
+                                    <input type="number" class="form-control" name="screen_time" 
+                                           step="0.5" min="0" max="24" value="5" required>
+                                    <div class="invalid-feedback">Please enter screen time.</div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Stress Level</label>
+                                    <div class="d-flex justify-content-around">
+                                        {% for i in range(1, 6) %}
+                                            <button type="button" class="btn btn-outline-danger stress-btn" data-value="{{ i }}">
+                                                <div>
+                                                    {% if i == 1 %}😌
+                                                    {% elif i == 2 %}🙂
+                                                    {% elif i == 3 %}😐
+                                                    {% elif i == 4 %}😰
+                                                    {% else %}😫{% endif %}
+                                                    <br><small>{{ i }}</small>
+                                                </div>
+                                            </button>
+                                        {% endfor %}
+                                    </div>
+                                    <input type="hidden" id="stress_level" name="stress_level" value="3" required>
+                                    <div class="invalid-feedback">Please select your stress level.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Journal Entry (Optional)</label>
+                                <textarea class="form-control" name="journal" rows="4" 
+                                          placeholder="How was your day? Share anything you'd like..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-save"></i> Submit Check-in
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

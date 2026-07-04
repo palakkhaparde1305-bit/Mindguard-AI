@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MindGuard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: white;
+            color: #764ba2;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        .feature {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            width: 200px;
+            backdrop-filter: blur(10px);
+        }
+        .feature h3 {
+            margin: 10px 0;
+        }
+        .feature p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧠 MindGuard</h1>
+    <p class="subtitle">Your AI-powered wellness companion. Monitor your mental health, detect burnout early, and get personalized support.</p>
+    
+    <div>
+        <a href="/register" class="btn">🚀 Get Started</a>
+        <a href="/login" class="btn">🔑 Login</a>
+    </div>
+    
+    <div class="features">
+        <div class="feature">
+            <div style="font-size: 3rem;">📋</div>
+            <h3>Daily Check-ins</h3>
+            <p>Track your mood, sleep, and stress</p>
+        </div>
+        <div class="feature">
+            <div style="font-size: 3rem;">🤖</div>
+            <h3>AI Assistant</h3>
+            <p>Get personalized wellness advice</p>
+        </div>
+        <div class="feature">
+            <div style="font-size: 3rem;">📊</div>
+            <h3>Burnout Analysis</h3>
+            <p>Early detection and insights</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card animate-fade-in-up">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="fas fa-file-alt"></i> Wellness Report
+                    </div>
+                    <div>
+                        <button onclick="window.print()" class="btn btn-light btn-sm">
+                            <i class="fas fa-print"></i> Print / PDF
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if weekly_summary %}
+                        <div class="row mb-4">
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ weekly_summary.days_checked }}</div>
+                                    <div class="stat-label">Days Tracked</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ weekly_summary.avg_mood }}</div>
+                                    <div class="stat-label">Avg Mood</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ weekly_summary.avg_sleep }}h</div>
+                                    <div class="stat-label">Avg Sleep</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ weekly_summary.avg_burnout }}%</div>
+                                    <div class="stat-label">Burnout Risk</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {% if charts %}
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <h6 class="mb-3"><i class="fas fa-smile"></i> Mood Trend</h6>
+                                    <img src="data:image/png;base64,{{ charts.mood }}" alt="Mood Chart" class="img-fluid">
+                                </div>
+                                <div class="col-12">
+                                    <h6 class="mb-3"><i class="fas fa-heartbeat"></i> Burnout Risk Trend</h6>
+                                    <img src="data:image/png;base64,{{ charts.burnout }}" alt="Burnout Chart" class="img-fluid">
+                                </div>
+                                <div class="col-12">
+                                    <h6 class="mb-3"><i class="fas fa-chart-scatter"></i> Sleep vs Stress</h6>
+                                    <img src="data:image/png;base64,{{ charts.sleep_stress }}" alt="Sleep Stress Chart" class="img-fluid">
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-file-alt fa-3x mb-3 text-muted"></i>
+                            <h5>No data available yet</h5>
+                            <p class="text-muted">Complete daily check-ins to generate your wellness report.</p>
+                            <a href="/checkin" class="btn btn-primary">
+                                <i class="fas fa-clipboard-check"></i> Start Check-in
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

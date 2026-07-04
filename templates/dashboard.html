@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card animate-fade-in-up">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="fas fa-chart-line"></i> Dashboard
+                        <small class="ms-2 text-light opacity-75">
+                            Welcome back, {{ user.username }}!
+                        </small>
+                    </div>
+                    <div>
+                        {% if today_checkin %}
+                            <span class="badge bg-success">
+                                <i class="fas fa-check-circle"></i> Checked in today
+                            </span>
+                        {% else %}
+                            <a href="/checkin" class="btn btn-light btn-sm">
+                                <i class="fas fa-clipboard-check"></i> Daily Check-in
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if weekly_summary %}
+                        <div class="row g-4">
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ weekly_summary.avg_mood }}</div>
+                                    <div class="stat-label">Avg Mood</div>
+                                    <div class="text-muted small">(1-5)</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ weekly_summary.avg_sleep }}h</div>
+                                    <div class="stat-label">Avg Sleep</div>
+                                    <div class="text-muted small">per night</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ weekly_summary.avg_stress }}</div>
+                                    <div class="stat-label">Avg Stress</div>
+                                    <div class="text-muted small">(1-5)</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number">{{ weekly_summary.avg_burnout }}%</div>
+                                    <div class="stat-label">Burnout Risk</div>
+                                    <div class="text-muted small">weekly average</div>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-clipboard-check fa-3x mb-3 text-muted"></i>
+                            <h5>Start tracking your wellness!</h5>
+                            <p class="text-muted">Complete your first daily check-in to see insights.</p>
+                            <a href="/checkin" class="btn btn-primary">
+                                <i class="fas fa-clipboard-check"></i> Start Check-in
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if recent_checkins %}
+        <div class="row">
+            <div class="col-12">
+                <div class="card animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="card-header">
+                        <i class="fas fa-history"></i> Recent Check-ins
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Mood</th>
+                                        <th>Sleep</th>
+                                        <th>Stress</th>
+                                        <th>Burnout Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for checkin in recent_checkins %}
+                                        <tr>
+                                            <td>{{ checkin.date.strftime('%Y-%m-%d') }}</td>
+                                            <td>
+                                                {% for i in range(checkin.mood) %}⭐{% endfor %}
+                                            </td>
+                                            <td>{{ checkin.sleep_hours }}h</td>
+                                            <td>
+                                                {% for i in range(checkin.stress_level) %}🔥{% endfor %}
+                                            </td>
+                                            <td>
+                                                <span class="badge {% if checkin.burnout_score < 25 %}bg-success
+                                                           {% elif checkin.burnout_score < 50 %}bg-warning
+                                                           {% elif checkin.burnout_score < 75 %}bg-warning text-dark
+                                                           {% else %}bg-danger{% endif %}">
+                                                    {{ checkin.burnout_score|round(1) }}%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

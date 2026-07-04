@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card animate-fade-in-up">
+                <div class="card-header">
+                    <i class="fas fa-robot"></i> AI Wellness Assistant
+                    <small class="text-light opacity-75 ms-2">
+                        <i class="fas fa-brain"></i> Powered by local LLM
+                    </small>
+                </div>
+                <div class="card-body">
+                    <div class="chat-container" id="chat-container">
+                        {% if history %}
+                            {% for chat in history %}
+                                <div class="message user animate-fade-in-up">
+                                    <div>{{ chat.message }}</div>
+                                    <div class="message-time">{{ chat.timestamp.strftime('%I:%M %p') }}</div>
+                                </div>
+                                <div class="message bot animate-fade-in-up">
+                                    <div>{{ chat.response|safe }}</div>
+                                    <div class="message-time">{{ chat.timestamp.strftime('%I:%M %p') }}</div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-comment fa-3x mb-3"></i>
+                                <p>Start a conversation with your AI wellness assistant!</p>
+                                <small>Ask about stress management, sleep tips, or anything wellness-related.</small>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <form id="chat-form" class="mt-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="chat-input" 
+                                   placeholder="Type your message..." required>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle"></i> 
+                            Your conversations are private and not shared with anyone.
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="card-body">
+                    <h6 class="card-title"><i class="fas fa-lightbulb text-warning"></i> Suggested Topics</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-sm btn-outline-secondary suggestion-btn" 
+                                data-message="I've been feeling stressed lately. Can you help?">
+                            <i class="fas fa-stress"></i> Stress
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary suggestion-btn" 
+                                data-message="I'm having trouble sleeping. Any advice?">
+                            <i class="fas fa-moon"></i> Sleep
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary suggestion-btn" 
+                                data-message="How can I improve my work-life balance?">
+                            <i class="fas fa-balance-scale"></i> Balance
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary suggestion-btn" 
+                                data-message="What are some quick ways to reduce anxiety?">
+                            <i class="fas fa-heart"></i> Anxiety
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Suggestion buttons
+    document.querySelectorAll('.suggestion-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var message = this.dataset.message;
+            document.getElementById('chat-input').value = message;
+            document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}
