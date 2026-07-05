@@ -8,6 +8,19 @@ import os
 # Render's free tier resets on every deploy/restart, so set DATABASE_PATH
 # to a mounted disk path in production if you need data to survive deploys.
 DATABASE_PATH = os.getenv("DATABASE_PATH", "./database.db")
+
+# SQLite fails with "unable to open database file" (not a clearer error) if
+# the parent directory doesn't exist yet — e.g. DATABASE_PATH points at
+# /var/data/database.db but no persistent disk is mounted there, or it's the
+# very first boot before the disk has been initialized. Create the directory
+# proactively so the app can at least start; if this is meant to be a Render
+# persistent disk, make sure one is actually attached in the dashboard
+# (Settings -> Disks) with a mount path matching this directory, or the data
+# here won't survive a redeploy.
+db_dir = os.path.dirname(DATABASE_PATH)
+if db_dir:
+    os.makedirs(db_dir, exist_ok=True)
+
 SQLALCHEMY_DATABASE_URL = f"sqlite:///{DATABASE_PATH}"
 
 # Create engine with SQLite specific settings.
